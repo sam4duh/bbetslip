@@ -138,16 +138,51 @@ function unpack(code){
     return rows.length && rows.length <= 20 && rows.every(r => r.o > 1 && r.o < 1000) ? rows : null;
   }catch{ return null; }
 }
+// short links: team names, kick-off, a tiny pick code and the odds, then compressed
+const PICKS = {h:(h,a) => h+" to win", a:(h,a) => a+" to win", d:() => "Draw",
+  hd:(h,a) => h+" win or draw (estimated odds)", ad:(h,a) => a+" win or draw (estimated odds)"};
+const squeeze = async (bytes, Kind) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new Kind("deflate-raw"))).arrayBuffer());
+async function packShort(slip){
+  const text = slip.map(p => {
+    const [h,a] = p.n.split(" vs ");
+    const goals = p.pick.match(/^(Over|Under) ([0-9.]+) goals$/);
+    const code = goals ? goals[1][0].toLowerCase()+goals[2] : Object.keys(PICKS).find(k => PICKS[k](h,a) === p.pick);
+    return [h, a, Math.round(p.t/60000).toString(36), code, Math.round(p.o*100).toString(36)].join("|");
+  }).join("~");
+  const bytes = await squeeze(new TextEncoder().encode(text), CompressionStream);
+  return btoa(String.fromCharCode(...bytes)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+async function unpackShort(code){
+  try{
+    if(code.length > 4000) return null;
+    const bytes = Uint8Array.from(atob(code.replace(/-/g,"+").replace(/_/g,"/")), c => c.charCodeAt(0));
+    const text = new TextDecoder().decode(await squeeze(bytes, DecompressionStream));
+    if(text.length > 20000) return null;
+    const rows = text.split("~").map(row => {
+      const [h,a,t,c,o] = row.split("|"), ms = parseInt(t,36)*60000;
+      const pick = PICKS[c] ? PICKS[c](h,a) : `${c[0] === "o" ? "Over" : "Under"} ${c.slice(1)} goals`;
+      return {n:`${h} vs ${a}`, t:ms, when:new Date(ms).toLocaleString([], {weekday:"short", hour:"numeric", minute:"2-digit"}), pick, o:parseInt(o,36)/100};
+    });
+    return rows.length <= 20 && rows.every(r => r.o > 1 && r.o < 1000) ? rows : null;
+  }catch{ return null; }
+}
+async function shorten(slip){
+  if(!window.CompressionStream || !slip.every(p => p.t)) return;
+  const code = await packShort(slip), button = document.querySelector("[data-link]");
+  if(button) button.dataset.link = "#z=" + code;
+}
 function show(slip, note=""){
+  setTimeout(() => shorten(slip));
   const total = slip.reduce((a,p) => a*p.o, 1);
   return `<section><div class=total><h2>Total odds ${total.toFixed(2)}</h2><span>Wins at most about ${(100/total).toFixed(1)}% of the time</span></div>${note}<ol>` +
     slip.map(p => `<li><div><b>${esc(p.n)}</b><small>${esc(p.when)}</small><span>${esc(p.pick)}</span></div><strong>${p.o.toFixed(2)}</strong><button type=button class=ghost data-copy="${esc(String(p.n).replace(" vs "," - "))}">Copy</button></li>`).join("") +
     `</ol><button type=button data-link="#s=${pack(slip)}">Copy share link</button></section>`;
 }
 const say = t => $("result").innerHTML = `<section>${t}</section>`;
-function shared(){
-  if(!location.hash.startsWith("#s=")) return;
-  const slip = unpack(location.hash.slice(3));
+async function shared(){
+  const kind = location.hash.slice(0,3);
+  if(kind !== "#s=" && kind !== "#z=") return;
+  const code = location.hash.slice(3), slip = kind === "#z=" ? await unpackShort(code) : unpack(code);
   if(slip) $("result").innerHTML = show(slip, "<p>A shared slip. Odds may have changed since it was made.</p>");
   else say("This share link is broken.");
 }

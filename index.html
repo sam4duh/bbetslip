@@ -15,7 +15,9 @@ form button{grid-column:1/-1}
 .total{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}h2{margin:0;font-size:22px}
 ol{list-style:none;padding:0}li{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding:11px 0}
 li div{flex:1;min-width:0}small,li span{display:block}small,footer,.total span{color:var(--mute)}
-footer{text-align:center;font-size:13px;padding:0 16px 24px}</style></head><body><header><h1>Slip Maker</h1><p>Set your odds, get a slip, share it</p></header><main>
+footer{text-align:center;font-size:13px;padding:0 16px 24px}.spin{display:inline-block;width:18px;height:18px;margin-right:10px;vertical-align:-4px;border:3px solid var(--line);border-top-color:var(--green);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+button:disabled{opacity:.6;cursor:wait}</style></head><body><header><h1>Slip Maker</h1><p>Set your odds, get a slip, share it</p></header><main>
 <form id=form>
 <label>Total odds<input name=target type=number step=any required value="10"></label>
 <label>Number of games<input name=games type=number min=1 max=20 required value="4"></label>
@@ -51,7 +53,7 @@ async function espnPicks(){
   if(cache && Date.now() - cache.at < 600000) return cache.picks;
   const now = new Date(), wanted = [0,1,2].map(n => ymd(shift(now,n)));
   const jobs = LEAGUES.flatMap(l => [-1,0,1,2,3].map(n => [l, ymd(shift(now,n))]));
-  const events = new Map(); let ok = 0;
+  const events = new Map(), total = jobs.length; let ok = 0, done = 0;
   const worker = async () => {
     for(let job; (job = jobs.pop());){
       try{
@@ -59,6 +61,8 @@ async function espnPicks(){
         if(!r.ok) throw 0;
         (await r.json()).events?.forEach(e => events.set(e.id, e)); ok++;
       }catch{}
+      const progress = $("progress");
+      if(progress) progress.textContent = Math.round(++done / total * 100) + "%";
     }
   };
   await Promise.all(Array.from({length:8}, worker));
@@ -128,13 +132,14 @@ $("form").addEventListener("submit", async e => {
   const [target,games,top] = ["target","games","top"].map(n => +e.target.elements[n].value);
   if(!(target > 1 && games >= 1 && games <= 20 && Number.isInteger(games) && top > 1)) return say("Enter a total above 1, 1 to 20 games, and max odds above 1.");
   const button = e.target.querySelector("button");
-  button.disabled = true; say("Fetching matches…");
+  button.disabled = true; button.textContent = "Making slip…";
+  say("<span class=spin></span>Fetching matches… <b id=progress></b>");
   try{
     const picks = await espnPicks(), r = build(picks, target, games, top);
     if(!r.slip) say(`Only ${r.count} of ${new Set(picks.map(p => p.id)).size} matches with odds have a pick at ${top} or lower, and you asked for ${games}. Raise the max or ask for fewer games.`);
     else $("result").innerHTML = show(r.slip, Math.abs(r.slip.reduce((a,p) => a*p.o,1)/target - 1) < 0.1 ? "" : "<p>This is the closest I found to your target.</p>");
   }catch{ say("Couldn’t reach the ESPN score feed. An ad blocker or your connection may be blocking it."); }
-  button.disabled = false;
+  button.disabled = false; button.textContent = "Make slip";
 });
 addEventListener("hashchange", shared);
 shared();

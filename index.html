@@ -1,31 +1,53 @@
 <!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>BBETSLIP</title>
-<link rel=icon href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312803f'/%3E%3Ctext x='32' y='46' font-family='sans-serif' font-size='40' font-weight='bold' text-anchor='middle' fill='white'%3EB%3C/text%3E%3C/svg%3E">
-<style>:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#101214);--card:light-dark(#fff,#1a1d21);--ink:light-dark(#15181c,#eef0f2);--mute:light-dark(#646b74,#9aa2ac);--line:light-dark(#e1e4e8,#2c3138);--green:#12803f}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
-header{height:250px;background:linear-gradient(transparent 40%,#000c),url(banner.jpg) center/cover;display:flex;flex-direction:column;justify-content:end;align-items:center;color:#fff;padding-bottom:18px}
-h1{margin:0;font-size:34px;letter-spacing:-1px}header p{margin:0}
-main{max-width:620px;margin:auto;padding:16px}
-section,form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-label{font-size:13px;color:var(--mute)}
-input,select,button{font:inherit;box-sizing:border-box;border-radius:8px;border:1px solid var(--line);padding:9px 12px}
-input,select{width:100%;background:var(--bg);color:var(--ink);margin-top:4px}
-button{background:var(--green);color:#fff;border:0;font-weight:600;cursor:pointer}
-form button{grid-column:1/-1}
-.ghost{background:none;color:var(--ink);border:1px solid var(--line);font-size:13px;padding:5px 10px}
-.total{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}h2{margin:0;font-size:22px}
-ol{list-style:none;padding:0}li{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding:11px 0}
-li div{flex:1;min-width:0}small,li span{display:block}small,footer,.total span{color:var(--mute)}
-footer{text-align:center;font-size:13px;padding:0 16px 24px}.spin{display:inline-block;width:18px;height:18px;margin-right:10px;vertical-align:-4px;border:3px solid var(--line);border-top-color:var(--green);border-radius:50%;animation:spin .8s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
-button:disabled{opacity:.6;cursor:wait}</style></head><body><header><h1>BBETSLIP</h1><p>Set your odds, get a slip, share it</p></header><main>
+<link rel=icon href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8ff3d'/%3E%3Ctext x='32' y='46' font-family='sans-serif' font-size='40' font-weight='bold' text-anchor='middle' fill='%2314201b'%3EB%3C/text%3E%3C/svg%3E">
+<link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Barlow+Condensed:ital,wght@1,800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#070b0a;--panel:#101816;--line:#24332e;--ink:#f2f7f4;--mute:#8fa59c;--lime:#c8ff3d;--paper:#f6f4ea;--dark:#14201b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Barlow,system-ui,sans-serif}
+header{position:relative;min-height:440px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 16px 96px;background:linear-gradient(180deg,#070b0a22 30%,#070b0acc 72%,var(--bg)),url(banner.jpg) center 20%/cover}
+h1{margin:0;font:italic 800 clamp(64px,13vw,156px)/.9 'Barlow Condensed',Impact,sans-serif;letter-spacing:-.01em;text-shadow:0 8px 40px #000a}
+h1 span{color:var(--lime)}header p{margin:8px 0 0;font-size:19px}
+main{position:relative;max-width:1040px;margin:-56px auto 0;padding:0 16px;display:grid;grid-template-columns:380px 1fr;grid-template-areas:"form result" "check result" ". result";grid-template-rows:auto auto 1fr;gap:18px;align-items:start}
+#form{grid-area:form}#result{grid-area:result;min-width:0}.check{grid-area:check}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);grid-template-areas:"form" "result" "check";grid-template-rows:auto}header{min-height:340px}}
+#form,.check,#result>section,#result:empty{background:#101816ee;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 24px 60px #0008}
+#form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#form label:first-child,#form label:nth-child(4),#form button{grid-column:1/-1}
+label{font-size:13px;color:var(--mute);font-weight:600}
+input,select,button{font:inherit;border-radius:12px}
+input,select{display:block;width:100%;margin-top:5px;padding:11px 13px;background:#070b0a;color:var(--ink);border:1px solid var(--line);font-size:18px;font-weight:600}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+button{background:var(--lime);color:var(--dark);border:0;padding:12px 18px;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .15s}
+button:hover{transform:translateY(-2px);box-shadow:0 10px 24px #c8ff3d40}button:disabled{opacity:.6;cursor:wait;transform:none}
+#form button{font:italic 800 26px 'Barlow Condensed',Impact,sans-serif;padding:13px}
+h2{margin:0;font:italic 800 34px/1 'Barlow Condensed',Impact,sans-serif}.check h2{font-size:26px;margin-bottom:10px}
+#chance{color:var(--lime);font-weight:600;margin:10px 0 0}
+#result:empty{min-height:360px;display:grid;place-content:center;text-align:center;border-style:dashed}
+#result:empty::before{content:"Your slip lands here";font:italic 800 36px 'Barlow Condensed',Impact,sans-serif;color:var(--mute)}
+#result>section{animation:in .4s ease-out}@keyframes in{from{opacity:0;transform:translateY(14px)}}
+#result>section:has(ol){background:var(--paper);color:var(--dark);border:0}
+.total{display:flex;flex-direction:column;border-bottom:3px dashed #14201b40;padding-bottom:14px}
+.total h2{font-size:52px}.total span,small{color:#5c6b64}
+ol{list-style:none;padding:0;margin:8px 0 18px}
+li{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #14201b1f;animation:in .4s ease-out backwards}
+li:nth-child(2){animation-delay:.07s}li:nth-child(3){animation-delay:.14s}li:nth-child(4){animation-delay:.21s}li:nth-child(n+5){animation-delay:.28s}
+li div{flex:1;min-width:0}li b{font-size:17px}small,li span{display:block}li span{font-weight:600;color:#1c7a3d}
+li strong{font:italic 800 30px 'Barlow Condensed',Impact,sans-serif}
+.ghost{background:none;border:1px solid #14201b40;padding:6px 11px;font-size:13px}
+#result [data-link]{width:100%;background:var(--dark);color:var(--lime)}
+.spin{display:inline-block;width:20px;height:20px;margin-right:10px;vertical-align:-4px;border:3px solid var(--line);border-top-color:var(--lime);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:36px 16px}
+</style></head><body><header><h1><span>B</span>BETSLIP</h1><p>Set your odds, get a slip, share it</p></header><main>
 <form id=form>
 <label>Total odds<input name=target type=number step=any required value="10"></label>
 <label>Number of games<input name=games type=number min=1 max=20 required value="4"></label>
 <label>Max odds per game<input name=top type=number step=any required value="2.5"></label>
 <label>Kick-off within<select name=hours><option value=3>Next 3 hours</option><option value=6>Next 6 hours</option><option value=12>Next 12 hours</option><option value=24>Next 24 hours</option><option value=72 selected>Next 3 days</option></select></label>
 <button>Make slip</button></form><div id=result aria-live=polite></div>
-<section><h2>Check my chance</h2><label>Odds from your slip (each game's odds, or just the total)<input id=odds placeholder="1.77 1.83 1.66"></label><p id=chance></p></section></main>
+<section class=check><h2>Check my chance</h2><label>Odds from your slip (each game's odds, or just the total)<input id=odds placeholder="1.77 1.83 1.66"></label><p id=chance></p></section></main>
 <footer>Picks are random combinations, not predictions. Odds come from ESPN and will differ from your bookmaker.</footer>
 <script>addEventListener("input", e => {
   if (e.target.id !== "odds") return;

@@ -42,6 +42,9 @@ li strong{font:italic 800 30px 'Barlow Condensed',Impact,sans-serif}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:36px 16px}
+footer .footer-meta{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:8px}
+footer a{display:inline-flex;align-items:center;gap:6px;color:inherit;text-decoration:none}
+footer a:hover{color:var(--lime)}
 </style></head><body><header><h1><span>B</span>BETSLIP</h1><p>Set your odds, get a slip, share it</p></header><main>
 <form id=form>
 <label>Total odds<input name=target type=number step=any required value="10"></label>
@@ -50,7 +53,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:36px 16px}
 <label>Kick-off within<select name=hours><option value=3>Next 3 hours</option><option value=6>Next 6 hours</option><option value=12>Next 12 hours</option><option value=24>Next 24 hours</option><option value=72 selected>Next 3 days</option></select></label>
 <button>Make slip</button></form><div id=result aria-live=polite></div>
 <section class=check><h2>Check my chance</h2><label>Odds from your slip (each game's odds, or just the total)<input id=odds placeholder="1.77 1.83 1.66"></label><p id=chance></p></section></main>
-<footer>Picks are random combinations, not predictions. Odds come from ESPN and will differ from your bookmaker.</footer>
+<footer>Picks are random combinations, not predictions. Odds come from ESPN and will differ from your bookmaker.<div class=footer-meta><span>© 2027 sam4duh</span><a href="https://github.com/sam4duh/bbetslip" aria-label="BBETSLIP on GitHub"><svg aria-hidden=true focusable=false viewBox="0 0 16 16" width=16 height=16><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-.94-2.7-.94-.36-.92-.89-1.16-.89-1.16-.73-.5.06-.49.06-.49.8.06 1.22.82 1.22.82.72 1.21 1.89.86 2.35.66.07-.52.28-.86.51-1.06-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 4.54c.68 0 1.36.09 2 .27 1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.55.73.55 1.48v2.2c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></div></footer>
 <script>addEventListener("input", e => {
   if (e.target.id !== "odds") return;
   const parts = e.target.value.trim().split(/[^0-9.]+/).filter(Boolean), nums = parts.map(Number), out = document.getElementById("chance");
